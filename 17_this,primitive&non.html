@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>this Keyword</title>
+</head>
+<body>
+  <button>click</button>
+  
+
+  <script>
+    // "use strict"
+
+    const person = {
+      name: "peter",
+      age: 25,
+      // Old Way method
+      // greet: function(){
+      //   console.log(`${person.name} is ${person.age} years old`);
+      // },
+      // Enhanced Object literal
+      // greet(){
+      //   console.log(this);
+      //   console.log(`${this.name} is ${this.age} years old`);
+      // }
+      //Method using arrow (wrg Approch)
+      // greet: () => {
+      //   console.log(`${this.name} is ${this.age} years old`);
+      // }
+
+      // Understanding lexical this
+      greet(){
+        // console.log("Normal this", ";", this);
+        // console.log(`${this.name} is ${this.age} years old`);
+        const x = () =>{
+          console.log("Arrow this", ";", this);
+        }
+        x()
+      }
+    }
+    person.greet()
+
+    // Indepentant function
+    // function printInfo(){
+    //   console.log(this);
+    // }
+    // printInfo()
+
+    // // Arrow Function
+    // const arrFn = () =>{
+    //   console.log(this);
+    // }
+    // arrFn()
+
+    // AddEventListener
+
+    function clickHandler(){
+      console.log(this);
+    }
+
+    const btn = document.querySelector("button")
+    // btn.addEventListener("click", ()=>{
+    //   console.log(this);
+    // })
+    btn.addEventListener("click", function(){
+      console.log(this);
+    })
+    btn.addEventListener("click", clickHandler)
+
+    /////////////////////////////////////////////////////////////////////
+  /* 
+  --------------------------------------------------------------------------------
+  method  = this -> <owner of the function>
+  
+  simple function = this -> window(global) | undefined
+
+  arrow function = this -> lexical this <parent simple function >
+
+  AddEventListener = this -> Dom Element(simple fn)
+
+  new, call, apply, bind = this -> to set this keyword manually.
+  --------------------------------------------------------------------------------
+  */
+
+  let x = 10
+
+  let y = x
+
+  x = 20
+
+  console.log(x, y);
+
+  const jessica = {
+    name : "jessica",
+    age: 20,
+    friend: ["a", "b", "c"]
+  }
+
+  // const friend = jessica
+  // friend.age = 30
+
+  const friend = Object.assign({}, jessica)
+  friend.age = 30
+  friend.friend[1] = "y"
+
+  console.log(jessica);
+  console.log(friend);
+  </script>
+</body>
+</html>

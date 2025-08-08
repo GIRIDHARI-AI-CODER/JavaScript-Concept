@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Document</title>
+</head>
+<body>
+  
+  <script>
+    // OOPS - Object Oriented Programming system/structure.
+
+    // const objectOne = {
+    //   name: "Praveen",
+    //   age:25,
+    //   login(){},
+    //   signUp(){},
+    // }
+
+   // Class
+    // const User{
+    //   name,
+    //   email,
+    //   password,
+    //   login(){
+    //   },
+    //   signUp(){
+    //   }
+
+    // }
+
+    // new User("sdczc") // Instantiation
+
+    // //Instance
+    // obj = {
+    //   name: "x",
+    //   email: "sghsaj@gamil.com",
+    //   password:"sddssad654261",
+    //   login(){
+    //   },
+    //   signUp(){
+    //   }
+    // }
+
+    // Basic Principles of OOP
+    /* 
+    1.) Abstruction - Hiding or ignoring the data.
+    2.) Encupsulation - Making properties and methods private inside of the class
+    3.) polymorphism - Overwriting the properties and Methods which is inherited from the parent class.
+    4.) Inheritance - Accessing all the properties and Methods in child class.
+    */
+
+    /* 
+    1.) Constructor Function.
+    2.) ES6 Classes
+    3.) Object.create()    
+    */
+   
+    //--------->> 1.Constructor Function <<------------//
+
+    const Person = function(name, year){
+      this.fullname = name
+      this.birthYear = year
+    }    
+   const peter = new Person("Peter", 1999) // Instantiation
+   console.log(peter);
+
+   /* 
+   Behind the scence
+   peter = {
+      birthYear: 1999
+      fullname: "Peter"
+      calcAge(){
+        console.log(2025 - this.birthYear);
+      }
+   }
+   */
+   const jessica = new Person("Jessica", 2000)
+   console.log(jessica);
+   
+   /* 
+   1.) new -> {}
+   2.) new -> prototype has been attracted
+   3.) new -> this {}
+   4.) brand new {}
+   */
+
+   //Adding method to the constructor prototype.
+  Person.prototype.calcAge = function(){
+    console.log(2025 - this.birthYear);
+  }
+
+  peter.calcAge()
+  jessica.calcAge()
+
+  //Adding property to the constructor function.
+  Person.prototype.course = "ReactJS"
+  
+  //Comparing constructor prototype and Instance prototype. 
+  console.log(Person.__prototype === peter.__prototype);
+
+  console.log(peter.course);
+  console.log(jessica.course);
+
+  console.log(peter.hasOwnProperty("course"));
+  </script>
+</body>
+</html>

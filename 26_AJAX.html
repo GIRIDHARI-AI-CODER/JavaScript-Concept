@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AJAX</title>
+</head>
+<body>
+  <button>Track me</button>
+  
+  <script>
+    // AJAX - Asynchorous javascript and XML
+
+    console.log("A");
+    const btn = document.querySelector("button")
+    btn.addEventListener("click", ()=>{
+      console.log("Button was Clicked");
+    })
+    setTimeout(()=>{
+      console.log("B");
+    }, 0)
+    console.log("C");
+
+    // Geolocation.
+    function trackhandler(){
+      navigator.geolocation.getCurrentPosition((posData)=>{
+        setTimeout(()=>{
+          console.log(posData);
+        }, 2000)
+      }, (err)=>{
+        console.log(err);
+      })
+      setTimeout(()=>{
+       console.log("Timer Done");
+      }, 0)
+      console.log("Getting Position....");
+    }
+    btn.addEventListener("click", trackhandler)
+
+  </script>
+</body>
+</html>

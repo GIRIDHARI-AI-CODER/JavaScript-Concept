@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Hoisting</title>
+</head>
+<body>
+  
+  <script>
+    // Hoisting - 
+    "use strict"
+  //  console.log(firstName);
+  //  greet()
+
+  //  var firstName = "peter"
+
+  //  console.log(firstName);
+   
+  //  function greet(){
+  //   console.log("Hello World!");
+  //  }
+   ////////////////////////////////////////////////////////////////////
+
+   /* 
+   --------------------------------------------------------------------------------------
+                            hoisting     |    intial_value    |       Scope
+   --------------------------------------------------------------------------------------
+   var variable               YES          undefined             function scope
+   Fn Declaration             YES          Actual FN              Block scope
+   let & const                NO          <unintialiazation>TDZ  Block scope
+   Fn exp & Arr Fn                     Depends on let/const/var   - block scope
+  --------------------------------------------------------------------------------------
+   */
+
+  //  greet()  // undefined()
+  //  var greet = function(){
+  //   console.log("Hi there!");
+  //  }
+
+  //  if(true){
+
+  //   console.log(age);
+    
+  //   const age = 20
+  //  }
+
+  //  Recursive Function - A function Which calls itself, Based certain condition.
+
+  let i = 1;
+  function increament(count){  //1
+     console.log(count);
+     count++
+     if(count <= 5){
+      increament(count)
+     } 
+  }
+  increament(i) // 1
+
+  // Mutual Recursive function
+
+  function a(){
+    b()
+  }
+
+  function b(){
+    a()
+  }
+   
+  </script>
+</body>
+</html>

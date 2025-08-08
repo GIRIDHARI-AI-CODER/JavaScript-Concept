@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Document</title>
+</head>
+<body>
+  
+
+  <script>
+    //2. ES6 Classes
+    /* 
+      There are 2 ways to create ES6 classes.
+      1.) Class Expression
+      syntax : let <class_name> = class{}
+      2.) Class declaration (Best Approch)
+      syntax : class <class_name>{}
+  
+      1.) Classes not Hoisted
+      2.) Classes are first class citizen.
+      3.) Classes are always execute in strict mode.
+    */
+
+    //Class (Blueprint)
+    class PersonCl{
+      constructor(name, year){
+        this.fullname = name
+        this.birthyear = year
+      }
+      calcAge(){
+        console.log(2025 - this.birthyear);
+      }
+    }
+   const peter = new PersonCl("Peter", 1999)
+   const jessica = new PersonCl("Jessica", 2000)
+
+   peter.calcAge()
+   jessica.calcAge()
+
+   console.log(peter);
+   console.log(jessica);
+   
+   /* 
+   Getters - It is used to access the method without calling as a function (Instead you can access as a property😎).A getter must have exactly zero parameters.
+
+   Setters - It is used modify the property value same as getter without calling as a function. A setter must have exactly one parameter.
+   */
+  // Getters and Setters in Object literals.
+   const apple = {
+    brand:"Apple",
+    model : "Iphone 16",
+    features:["AI Camera", "X", "Y"],
+    get printInfo(){
+      return this.features[0]
+    },
+    set changeModel(newModel){
+     this.model = newModel
+    }
+   }
+   console.log(apple.model);
+   console.log(apple.printInfo);
+   console.log(apple);
+   apple.changeModel = "Iphone 16 Pro max"
+   console.log(apple);
+   
+  // Getters and Setters in ES6 Classes
+    class Sqaure{
+      constructor(width){
+        this.width = width
+        this.height = width
+      }
+      get calcArea(){
+        return this.width * this.height
+      }
+      set changeWidth(newWidth){
+        this.width = newWidth
+        this.height = this.width
+      }
+    }
+  const sqr = new Sqaure(4)
+  console.log(sqr.calcArea);
+  sqr.changeWidth = 5
+  
+  console.log(sqr);
+  ////////////////////////////////////////////////////////////////////
+  // ---> Object.create() <---//
+  const personObj = {
+    prop(name,year){
+     this.fullname = name
+     this.birthyear = year
+    },
+    calcAge(){
+      console.log(2025 - this.birthyear);
+    }
+  }
+
+  const tony = Object.create(personObj)
+  tony.prop("Tony", 1970)
+  // Old way
+  // tony.fullname = "Tony Star"
+  // tony.birthyear = 1970
+  console.log(tony);
+  tony.calcAge();
+  </script>
+</body>
+</html>

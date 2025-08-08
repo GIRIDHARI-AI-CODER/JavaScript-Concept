@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ES6 Operator</title>
+</head>
+<body>
+  
+  <script>
+    /* 
+    Array Destructuring : Destructuring in JS is a simplified method of extracting multiple elements from an array.Array destructring uses position.
+    */
+
+    const country = ["India", "USA", "UK", "Italy", "Pakistan"]
+    //Old way
+    // const a = country[0]
+    // const b = country[1]
+    // const c = country[2]
+    // console.log(a, b, c);
+
+    const [a, b, c] = country
+    console.log(a, b, c);
+
+
+    // Ignoring the elements in an Array
+    const [i, , ,j] = ["India", "USA", "UK", "Italy", "Pakistan"]
+    console.log(i, j);
+
+    // Nested Destructuring in array
+     const nation = ["India", ["USA", ["UK", "Italy"]], "Pakistan"]
+    // old way
+    const k = nation[1][1][1]
+    console.log(k);
+
+    const [x,[y, [z, Z]]] = ["India", ["USA", ["UK", "Italy"]], "Pakistan"]
+    console.log(z, Z);
+
+    // //Default Values
+    const [one, two, three = 3] = [1, 2, 5]
+    console.log(one, two, three);
+
+    // // ////////////////////////////////////////////////////////////////////////////
+    // Destructuring in Object 
+
+    const person = {
+      name: "Peter",
+      father: "Xavier",
+      hobbies: ["singing", "gaming", "coding", "reading"],
+      friends: ["Tony", "David", "jack"]
+    }
+    // old way
+    // const X = person.name
+    // console.log(X);
+    
+    const { name, father } = person
+    console.log(name, father);
+
+    //  Renaming variable name after destructing
+    const {name:fullName, father:parent} = person
+    console.log(fullName, parent);
+
+    // Nested Destructuring in object
+    const obj = {
+      a:1,
+      b:{d: 2},
+      c:3
+    }
+    console.log(obj.b.d);
+
+    const {b:{e}} = {
+      a:1,
+      b:{e: 2},
+      c:3
+    }
+    console.log(e);
+
+    // Default values in object
+    // const {name, father, mother = "Jessica"} = person
+    // console.log(name, father, mother);
+
+    // /////////////////////////////////////////////////////////////////////////
+    /*    
+      Spread Operator - It takes all the elements in the array and it gonna spread each elements to an another array. 
+    */ 
+
+    const nation1 = ["India", "USA", "UK"]
+    const nation2 = [...nation1, "Italy", "SA", "Pakistan" ]
+    console.log(nation2);
+
+    const person2 = {...person}
+    console.log(person2);
+    
+    // ///////////////////////////////////
+    // Rest pattern and Parameters
+     /* 
+      A rest parameter is used to map all the remaining elements in the array that have not been mapped to the rest variable itself The rest variable must always be the last.
+    */
+
+    const [first, second, third, ...others] = ["India", "USA", "UK", "Italy", "Pakistan"]
+    console.log(others);
+
+    const numArr = [1, 2, 3]
+
+    function add(...numbers){ // [1,2,3]
+      let res = 0
+      for(let i = 0; i < numbers.length ; i++){
+        res += numbers[i]
+      }
+      console.log(res);
+    }
+    add(...numArr) // 1, 2, 3
+    //////////////////////////////////////////////////////////////////////
+    // Short Circuiting 
+
+    console.log(`=====OR=====`);
+
+    console.log("Peter" || 20);
+
+    console.log(undefined || null);
+
+    console.log("" || 0 || undefined || "Peter" || NaN || 23);
+
+    const car = {
+      brand : "Tesla",
+      kms : 0
+    }
+    // const distance = car.kms ? car.kms : 10
+    const distance = car.kms || 10
+    console.log(`The car has been travelled ${distance}kms`);
+    ////////////////////////////////////////////////////////////////
+
+    // Nullish coelescing - ( undefined && null are falsy value ) syntax => ??
+    
+    const originalDistance = car.kms ?? 10
+    console.log(`The car has been travelled ${originalDistance}kms`);
+
+
+    console.log(`=====AND=====`);
+
+    console.log(3 && "Peter");
+
+    console.log(5 && "Peter" && true && null && "Jessica");
+     
+    console.log(null && undefined);
+
+    const carMaker = {
+      // brand : "porsche",
+      kms : 0
+    }
+
+    if(carMaker.brand){
+      console.log(`The car brand is ${carMaker.brand}`);
+    }
+
+    carMaker.brand && console.log(`The car brand is ${carMaker.brand}`);
+    ////////////////////////////////////////////////////////////////////////////
+    /* 
+    Optional chaining(?.) - The optional chaining (?.) operator accesses an object's property or calls a function. If the object accessed or function called using this operator is undefined or null, the expression short circuits and evaluates to undefined instead of throwing an error.
+    */
+    const hotel = {
+      name : "Starbucks",
+      openingHours : {
+        thu: {
+          open: 11,
+          close: 22,
+        },
+        fri: {
+          open: 12,
+          close: 23,
+        },
+        sat: {
+          open : 0,
+          close : 24
+        }
+      }
+    }
+    const days = ["mon", "tue", "wed", "thu", "fri", "sat", "sun"]
+
+    for(let i = 0; i < days.length; i++){
+      const start = hotel.openingHours[days[i]]?.open
+      
+      if(!hotel.openingHours[days[i]]){
+        console.log(`on ${days[i]}, we are closed`);
+      } else {
+        console.log(`on ${days[i]}, we are open at ${start}`);
+      }
+    }
+    ///////////////////////////////////////////////////////////////////////////////////////
+    /* 
+    Sets - Set is a collection of elements which are unique (i.e No element can be repeated), Set values can have any datatype. 
+    */
+
+    const newSet = new Set(["India", "USA", "UK", "Italy", "Pakistan"])
+
+    console.log(newSet.size);
+    newSet.add("Japan")
+    console.log(newSet.has("India"));
+    newSet.delete("Pakistan")
+    newSet.clear()
+    console.log(newSet);
+
+    const num = [10, 20, 30, 70, 30, 20, 50]
+
+    const numSet = [...new Set(num)]
+    console.log(numSet);
+    ///////////////////////////////////////////////
+    // Maps - map is a collection of properties which each properties has key and value.Map keys can have any datatype. 
+
+    const newMap = new Map()
+
+    newMap.set("name", "Peter")
+    newMap.set(true, "hasLicense")
+    newMap.set(10, "hisAge")
+
+    console.log(newMap.size);
+    newMap.delete(true)
+    newMap.clear()
+    console.log(newMap);
+    //////////////////////////////////////////////////////////
+
+    // Checking object key type!
+    const peterObj = {
+      name : "peter",
+      age : 20,
+    }
+    console.log(typeof Object.keys(peterObj)[0]);
+    
+  </script>
+</body>
+</html>

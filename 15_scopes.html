@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Scopes</title>
+</head>
+<body>
+  
+  <script>
+
+    // const name = "peter"
+
+    function first(){
+      console.log("First fn name", name);
+      
+      let a = 1
+      let b = second() // b = 2
+      a = a + b
+      return a
+    }
+    function second(){
+      console.log("Second fn name", name);
+      
+      let c = 2
+      return c
+    }
+    const x = first()
+    console.log(x);
+
+    console.log("Globally", name);
+    
+
+   /* 
+    Scoping - Organising and Accessing, Where do variables live? where can we access a certain variable and where not.
+
+    lexical scoping - scoping is controlled by placement of function and blocks in the code.
+
+    Scope - Space or environment in which a certain variables is declared.  
+
+   */
+    /* 
+    var - Function scope
+    let & const - Block scope
+
+      1.) Global scope -  
+          i) Outside of any function or else outside block.
+          ii) Variables declared globally can be access Everywhere.
+
+      2.) Function scope - Which presents inside the function, Not Outside
+
+      3.) Block scope - Which presents inside the Block (i,e: If else(), loops) 
+    */
+
+    const name1 = "Tony"
+
+    function printInfo(){
+      let age = 24
+
+      if(true){
+        let hasLicense = true
+        const sibilings = "Jessica"
+        var friend = "Jack"        
+      }
+      // console.log(hasLicense);
+      function y(){
+        if(true){
+          var z = 10
+        }
+      }
+      y()
+      console.log(z);
+      
+    }
+    printInfo()
+    // console.log(friend);
+
+    if(true){
+        let hasLicense = true
+        const sibilings = "Jessica"
+        var friend = "Jack"        
+      }
+      
+      function add (){
+        let num1 = 20
+        const num2 = 10
+        var num3 = 30
+
+        return num1 + num2 + num3
+      }
+
+
+      /////////////////////////////////////////////////
+      //Scope Chainings - It is a chain of scope. For example, suppose we define the nested function inside the function. In that case, it can have its local scope, and variables declared inside the nested function can’t be accessible in the outer function
+
+      const name = "peter"
+      function first(){
+        let age = 17
+        if(true){
+          var adult = true
+          const hasLicense = false
+        }
+        function second(){
+          let job = "Engineer"
+          let name = "Tony"
+          console.log(`${name} is ${age} year's old ${job}`);
+        }
+        second()
+      }
+      first()
+
+    
+  </script>
+</body>
+</html>

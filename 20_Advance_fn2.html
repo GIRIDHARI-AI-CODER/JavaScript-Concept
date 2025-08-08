@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Document</title>
+</head>
+<body>
+  
+
+  <script>
+    "use strict"
+      // Call, Apply, Bind -
+      const apple = {
+        brand: "Apple",
+        model: "Iphone 16",
+        price: "80k",
+        // info : function(mon, year){
+        //   console.log(`${this.brand} was released ${this.model} on ${mon} ${year}`);
+        // },
+        // info(mon, year){
+        //   console.log(`${this.brand} was released ${this.model} on ${mon} ${year}`);
+        // }
+      }
+      // apple.info("Aug", 2024)
+
+
+      const samsung = {
+        brand: "Samsung",
+        model: "S23 Ultra",
+        price: "120k",
+      }
+
+      const printInfo = function(mon, year){
+        console.log(`${this.brand} was released ${this.model} on ${mon} ${year}`);
+      }
+      /////////////////////////////////////////////////////
+      console.log(`-------CALL-------`);
+      /* 
+      1.) call - call method allows us to manually set this keyword of any function that we want to call.
+      */ 
+      printInfo.call(apple, "Aug", 2024)
+      printInfo.call(samsung, "Sep", 2023)
+
+      ////////////////////////////////////////////////////
+      console.log(`-------Apply-------`);
+      /* 
+      2.) apply - It's exactly same as call method, the only difference is that apply doen't receive a list arguments after the this keyword, but it's going to take any array of the arguments.
+      */ 
+      const samsungArg = ["Sep", 2023]
+      const appleArg = ["Aug", 2024]
+      printInfo.apply(samsung, samsungArg)
+      printInfo.apply(apple, appleArg)
+
+      // Best way!
+      // printInfo.call(samsung, ...samsungArg)
+      ////////////////////////////////////////////////////
+      console.log(`-------Bind-------`);
+      /* 
+      3.) bind - Just like call method bind also allows to manually set this keyword for any function call, the difference is bind doesn't immediatley call the function where instead it returns a new function where this keyword is bound.
+      */
+      const bindToApple = printInfo.bind(apple)
+      bindToApple("Aug", 2024)
+      const bindToSamsung = printInfo.bind(samsung)
+      bindToSamsung(...samsungArg)
+      ////////////////////////////////////////////////////
+      /* 
+      Closures - Any function always access to the variable environment of the execution context in which the function was created even after the execution context of the function which gives birth. The closure is then basically this varible environment to the function , exactly at the time and place the function was created.
+      */
+      function count(){
+        let counter = 0
+        return function(){
+          counter = counter + 1
+          console.log(counter);
+        }
+      }
+      const x = count()
+      x()
+  </script>
+</body>
+</html>

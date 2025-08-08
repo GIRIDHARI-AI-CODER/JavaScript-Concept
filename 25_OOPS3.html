@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Document</title>
+</head>
+<body>
+  
+
+  <script>
+    // Inheritance - Accessing all the properties and Methods in child class.
+
+    class PersonCl{
+      constructor(name, year){
+        this.fullName = name
+        this.birthYear = year
+      }
+      greet(){
+        console.log("Hii There!");
+      }
+      static printName(){
+        console.log(this.fullName);
+      }
+    }
+    class StudentCl extends PersonCl{
+      constructor(name, year, course){
+        super(name, year)
+        this.course = course
+      }
+      greet(){
+        console.log("Welcome JS");
+      }
+      calcAge(){
+        console.log(2025 - this.birthYear);
+      }
+    }
+
+    const peter = new StudentCl("Peter", 1999, "ReactJS")
+    peter.greet()
+    peter.calcAge()
+    // peter.printName()
+    console.log(peter);
+
+    // Encupsulation - Making properties and methods private inside of the class
+
+    // Public field - Yes
+    // Pubilc Method - Yes
+    // Private Field - Yes
+    // Private Method - Yes
+    
+    class TeacherCl{
+      fullName;
+      ID;
+      #marks;
+      constructor(name, id, mark){
+        this.fullName = name
+        this.ID = id
+        this.#marks = mark
+      }
+      get getMarks(){
+        return this.#marks
+      }
+
+    }
+
+    const gopi = new TeacherCl("Gopi", 101, 75)
+    console.log(gopi.getMarks);
+    
+    // gopi.#marks = 100
+    console.log(gopi);
+  </script>
+</body>
+</html>

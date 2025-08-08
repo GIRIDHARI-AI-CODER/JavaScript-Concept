@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=\, initial-scale=1.0">
+  <title>Document</title>
+</head>
+<body>
+  <button>Track Me</button>
+  
+
+  <script>
+    const btn = document.querySelector("button")
+
+    //Promises - An object that is used as a placeholder for future Asynchronuous result.
+    const promise = new Promise((success, reject)=>{
+      const randomNum = Math.random()
+      console.log(randomNum);
+      if(randomNum >= 0.5){
+        success("You won")
+      } else {
+        reject("You lost")
+      }
+    })
+    promise.then((data)=>{
+      console.log(data);
+    }).catch((err)=>{
+      console.log(err);
+    })
+
+    //Timer Promise
+    const setTimer = (duration) =>{
+      const promise = new Promise((resolve, reject)=>{
+        setTimeout(()=>{
+          resolve("Timer Done!")
+        }, duration)
+      })
+      return promise
+    }
+
+    // Geolocation Promise
+    const locationHandler = (opts) => {
+      return new Promise((success, reject)=>{
+        navigator.geolocation.getCurrentPosition((posData)=>{
+          success(posData)
+        }, (err)=>{
+           reject(err)
+        })
+      })
+    }
+
+    function trackhandler(){
+      let positionData;
+     locationHandler().then((posData)=>{
+       positionData = posData
+       return setTimer(2000)
+     }).then((timeData)=>{
+      console.log(positionData);
+     }).catch((err)=>{
+      console.log(err);
+     })
+
+     setTimer(0).then((data)=>{
+      console.log("Done!");
+     })
+
+      console.log("Getting Position....");
+    }
+
+    // async / await
+     async function geolocationHandler(){
+      let positionData;
+      let timerData;
+      try{
+        positionData = await locationHandler()
+        timerData = await setTimer(2000)
+      }catch(err){
+      console.log(err);
+      }
+      console.log(timerData, positionData);
+      console.log("Getting position...");
+    }
+
+    btn.addEventListener("click", geolocationHandler);
+
+    // Promises Methods 
+    //1.) Promise.Race()
+    Promise.race([locationHandler(), setTimer(6000)]).then((data)=>{
+      console.log(data);
+    })
+
+    //2.) Promise.all()
+    Promise.all([locationHandler(), setTimer(2000)]).then((data)=>{
+      console.log(data);
+    })
+
+    //3.) Promise.allSettled()
+    Promise.allSettled([locationHandler(), setTimer(2000)]).then((data)=>{
+      console.log(data);
+    })
+  </script>
+</body>
+</html>
